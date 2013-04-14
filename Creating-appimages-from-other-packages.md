@@ -1,15 +1,15 @@
-## Loki packages
+# Loki packages
 
-TODO: loki2appDir
+    $ loki2appImage kohan-demo.run
 
-## LGP packages
+# LGP packages
 
-TODO: lgp2appImage
+    $ lgp2appImage coldwar_demo.run
 
-## Unity packages
+# Unity packages
 
-TODO: unity2AppImage
+    $ unity2AppImage Deadlock
 
-## Other package formats
+# Other package formats
 
-TODO: quickAppDir
+    $ quickAppDir tinyandbig-launcher
