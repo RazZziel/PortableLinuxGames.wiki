@@ -15,9 +15,11 @@ Then, we need copy a Wine installation. Wine installations are defined by their 
       -mode=[strace|lsof] Use either strace or lsof to extract used files
       -winecfg            Run winecfg instead of wine <Application.exe>
 
-It's recommended to use both strace and lsof methods for each application. Each run of wineTrim will just append more files to our minimal wine installation, so we can run wineTrim many times, testing different execution paths, and our wine installation will aggregate the files used on all the runs.
+It's recommended to use both strace and lsof methods for each application. Each run of _wineTrim_ will just append more files to our minimal wine installation, so we can run _wineTrim_ many times, testing different execution paths, and our wine installation will aggregate the files used on all the runs.
 
 In this example, we'll run _OnLive/OnLive.exe_ using a wine installation from Slakware, uncompressed on _../../klik/wine-1.5.26-i486-1sg/usr/_
 
     $ wineTrim OnLive/OnLive.exe ../../klik/wine-1.5.26-i486-1sg/usr/ -mode=strace
     $ wineTrim OnLive/OnLive.exe ../../klik/wine-1.5.26-i486-1sg/usr/ -mode=lsof
+
+Once we have our AppDir ready, we can go on building the AppImage with _buildAppImage_
