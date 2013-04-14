@@ -1,8 +1,23 @@
-TODO: wine2AppDir <short name> <Application.exe>
+Windows applications can be packaged as an AppImage with a minimal wine installation, customized for each specific application
+
+First, we need to initialize a AppDir for the application. We do this using the _wine2AppDir_ script 
+
+    wine2AppDir <short name> <Application.exe>
+
+For example:
 
     $ wine2AppDir onlive OnLive/OnLive.exe
 
-TODO: wineTrim <Application.exe> <path to wine installation's usr/>
+Then, we need copy a Wine installation. Wine installations are defined by their usr/ directory. We can copy that directory right into our AppDir, and the application will probably work flawlessly, but for most applications we'll find interesting to trim down the Wine installation so that it doesn contain unused libraries, fonts, support files, etc.
+
+    wineTrim <Application.exe> <path to wine installation's usr/>
+    Options:
+      -mode=[strace|lsof] Use either strace or lsof to extract used files
+      -winecfg            Run winecfg instead of wine <Application.exe>
+
+It's recommended to use both strace and lsof methods for each application. Each run of wineTrim will just append more files to our minimal wine installation, so we can run wineTrim many times, testing different execution paths, and our wine installation will aggregate the files used on all the runs.
+
+In this example, we'll run _OnLive/OnLive.exe_ using a wine installation from Slakware, uncompressed on _../../klik/wine-1.5.26-i486-1sg/usr/_
 
     $ wineTrim OnLive/OnLive.exe ../../klik/wine-1.5.26-i486-1sg/usr/ -mode=strace
     $ wineTrim OnLive/OnLive.exe ../../klik/wine-1.5.26-i486-1sg/usr/ -mode=lsof
