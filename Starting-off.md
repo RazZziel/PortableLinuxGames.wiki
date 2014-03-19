@@ -1,3 +1,5 @@
+This is a possible way to get started experimenting with AppImages. Just download an AppImage, and start breaking it:
+
 ### Taking it apart
 
 The best way to start making AppImages is by understanding them, and just like learning how a radio works, everything starts by getting an AppImage and taking it apart.
