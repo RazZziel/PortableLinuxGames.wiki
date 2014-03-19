@@ -1,0 +1,81 @@
+## Taking it apart
+
+The best way to start making AppImages is by understanding them, and just like learning how a radio works, everything starts by getting an AppImage and taking it apart.
+
+An AppImage is just an .iso file with an executable header. Just like any other .iso file, you can explore its contents with a couple of tools:
+
+You can just mount it somewhere with good ol' mount (root permission needed)
+
+    $ sudo mount -o loop Xonotic\ 0.7.0-r1-archlinux-x86.run /mnt/mount
+    [sudo] password for raziel: 
+    mount: /dev/loop0 is write-protected, mounting read-only
+    $ ls /mnt/mount 
+    AppRun  AppRun.desktop  AppRun.png  usr  util.sh
+    $ sudo umount /mnt/mount
+
+Or using other fancy mount tools (root permission *not* needed)
+
+    $ fuseiso -p Xonotic\ 0.7.0-r1-archlinux-x86.run mountpoint
+    $ ls mountpoint/
+    AppRun  AppRun.desktop  AppRun.png  usr  util.sh
+    $ fusermount -u mountpoint
+
+Or you can use 7z (it may fail with some packages)
+
+    $ 7z l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run 
+
+    7-Zip 9.20  Copyright (c) 1999-2010 Igor Pavlov  2010-11-18
+    p7zip Version 9.20 (locale=en_US.UTF8,Utf16=on,HugeFiles=on,4 CPUs)
+
+    Listing archive: Game Dev Tycoon (demo) 1.3.9-r2-x86.run
+
+    --
+    Path = Game Dev Tycoon (demo) 1.3.9-r2-x86.run
+    Type = Iso
+    Comment = 
+    Volume: ISOIMAGE
+    VolumeSet: ISOIMAGE
+    Preparer: XORRISO-0.4.8 2010.01.25.120001, LIBISOBURN-0.4.8, LIBISOFS-0.6.26, LIBBURN-0.7.6
+    Created = 2014-03-01 21:01:18
+    Modified = 2014-03-01 21:01:18
+
+       Date      Time    Attr         Size   Compressed  Name
+    ------------------- ----- ------------ ------------  ------------------------
+    2014-03-01 21:01:18 .....         4617         4617  .DirIcon
+    2014-03-01 21:01:18 .....          777          777  AppRun
+    2014-03-01 21:01:18 .....          417          417  AppRun.desktop
+    ...
+    2014-03-01 21:01:18 .....          899          899  usr/lib/nss/libsoftokn3.chk
+    2014-03-01 21:01:18 .....       117157       117157  usr/lib/nss/libsoftokn3.so
+    2014-03-01 21:01:18 .....         1348         1348  util.sh
+    ------------------- ----- ------------ ------------  ------------------------
+                                  69572668     69572668  23 files, 4 folders
+
+Or you can use these fancy UI tools
+
+    $ 7zFM l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run
+
+Or use a custom script, available on the repos, which mainly uses fuseiso to mount the AppImage in a temporal directory, and copy its contents to a new directory
+
+    $ unpackAppImage Xonotic\ 0.7.0-r1-archlinux-x86.run        
+    Unpacking "Xonotic 0.7.0-r1-archlinux-x86.run" on "Xonotic 0.7.0-r1-archlinux-x86.AppDir"...
+    ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/AppRun’
+    ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun.desktop’ -> ‘Xonotic 0.7.0-r1-archlinux-    x86.AppDir/AppRun.desktop’
+    ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun.png’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/AppRun.png’
+    ...
+    ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/util.sh’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/util.sh’
+    fusermount: entry for /tmp/tmp.nB5lXBHZYN_unpackAppImage not found in /etc/mtab
+    $ ls Xonotic\ 0.7.0-r1-archlinux-x86.AppDir/
+    AppRun  AppRun.desktop  AppRun.png  usr  util.sh
+
+## Dissecting it
+
+Inside an AppDir, you'll find mainly three things
+* A bash script named *AppRun*. This is what's run when you launch the AppImage.
+* A .desktop, named for example *AppRun.desktop*. This contains some metadata regarding your application. The only mandatory fields are:
+** **Name=** Specifies the AppImage name
+** **Exec=AppRun** Specifies the runnable script
+** **Icon=AppRun.png** Specifies the icon file
+
+Let's focus on the `AppRun`. It's the script you need to tweak in order to run your application. This is the place to setup config dirs, load libraries, etc.
+You can test your AppDir before packing it into an AppImage, by running this script with `./AppRun`. If this fails, your AppImage **will** fail. If this works, your AppImage will _likely_ work. If it doesn't, it may be because whatever you're running inside your `AppRun` is trying to write inside the AppImage. Remember: An AppImage is read only, so all writes must happen outside. If the application insists on writing inside the AppImage, there are tricks you can use (like symlinking resources from a writable location to the AppImage, or using an unionfs)
