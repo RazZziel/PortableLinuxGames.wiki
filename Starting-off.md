@@ -80,3 +80,9 @@ Inside an AppDir, you'll find mainly three things
 
 Let's focus on the `AppRun`. It's the script you need to tweak in order to run your application. This is the place to setup config dirs, load libraries, etc.
 You can test your AppDir before packing it into an AppImage, by running this script with `./AppRun`. If this fails, your AppImage **will** fail. If this works, your AppImage will _likely_ work. If it doesn't, it may be because whatever you're running inside your `AppRun` is trying to write inside the AppImage. Remember: An AppImage is read only, so all writes must happen outside. If the application insists on writing inside the AppImage, there are tricks you can use (like symlinking resources from a writable location to the AppImage, or using an unionfs)
+
+### Playing with it
+
+The AppRun script will probably setup the environment in a certain way and run some other file inside the AppDir. You can add your files to the AppDir, and make the AppRun script run them. It may work. It may not. It may need some further tweaking.
+
+For example, taking a Dosbox AppImage or a node-webkit and changing the game inside will likely work, but doing the same with Wine will likely **not**, because Wine apps are usually difficult to package. Classic Windows applications like to write inside the application directory, so you'll need to rock some black magic in order to redirect the writes, and also many of Windows applications need custom winetricks to work. Furthermore, Wine is huge, so Wine-based AppImages usually come with a trimmed-down version of Wine, only with the libraries each particular application uses. If you substitute the application, it will likely use other libraries, so it'll fail to run, although in this case you can substitute the Wine setup with a complete Wine, and trim it again for the new application.
