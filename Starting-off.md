@@ -1,4 +1,4 @@
-## Taking it apart
+### Taking it apart
 
 The best way to start making AppImages is by understanding them, and just like learning how a radio works, everything starts by getting an AppImage and taking it apart.
 
@@ -69,7 +69,7 @@ This is the recommended way if you want to modify the AppImage and re-package it
     $ ls Xonotic\ 0.7.0-r1-archlinux-x86.AppDir/
     AppRun  AppRun.desktop  AppRun.png  usr  util.sh
 
-## Dissecting it
+### Dissecting it
 
 Inside an AppDir, you'll find mainly three things
 * A bash script named *AppRun*. This is what's run when you launch the AppImage.
