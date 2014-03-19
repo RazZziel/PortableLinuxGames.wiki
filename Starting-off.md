@@ -73,9 +73,9 @@ Or use a custom script, available on the repos, which mainly uses fuseiso to mou
 Inside an AppDir, you'll find mainly three things
 * A bash script named *AppRun*. This is what's run when you launch the AppImage.
 * A .desktop, named for example *AppRun.desktop*. This contains some metadata regarding your application. The only mandatory fields are:
-** **Name=** Specifies the AppImage name
-** **Exec=AppRun** Specifies the runnable script
-** **Icon=AppRun.png** Specifies the icon file
+ * **Name=Something Something Awesome Game 1.0-r1**: Specifies the AppImage name
+ * **Exec=AppRun**: Specifies the runnable script
+ * **Icon=AppRun.png**: Specifies the icon file
 
 Let's focus on the `AppRun`. It's the script you need to tweak in order to run your application. This is the place to setup config dirs, load libraries, etc.
 You can test your AppDir before packing it into an AppImage, by running this script with `./AppRun`. If this fails, your AppImage **will** fail. If this works, your AppImage will _likely_ work. If it doesn't, it may be because whatever you're running inside your `AppRun` is trying to write inside the AppImage. Remember: An AppImage is read only, so all writes must happen outside. If the application insists on writing inside the AppImage, there are tricks you can use (like symlinking resources from a writable location to the AppImage, or using an unionfs)
