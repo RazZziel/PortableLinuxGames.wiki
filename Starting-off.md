@@ -55,7 +55,8 @@ Or you can use these fancy UI tools
 
     $ 7zFM l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run
 
-Or use a custom script, available on the repos, which mainly uses fuseiso to mount the AppImage in a temporal directory, and copy its contents to a new directory
+Or use a custom script, available on the repos, which mainly uses fuseiso to mount the AppImage in a temporal directory, and copy its contents to a new directory.
+This is the recommended way if you want to modify the AppImage and re-package it.
 
     $ unpackAppImage Xonotic\ 0.7.0-r1-archlinux-x86.run        
     Unpacking "Xonotic 0.7.0-r1-archlinux-x86.run" on "Xonotic 0.7.0-r1-archlinux-x86.AppDir"...
