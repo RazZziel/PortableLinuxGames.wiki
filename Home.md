@@ -6,5 +6,8 @@
 * [[Creating AppImages from other packages]]
 * [[Creating AppImages from windows applications]]
 
+## Tweaking AppRun scripts
+* [[Apps that require writing inside the AppImage]]
+
 ## Misc
 [[Setup a 64bit system to run 32bit AppImages]]
