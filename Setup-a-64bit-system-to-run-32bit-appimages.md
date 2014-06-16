@@ -9,13 +9,17 @@ sudo apt-get update
 sudo apt-get install libc6-i386 libglib2.0-0:i386 libfuse2:i386
 ~~~~
 
+### libGL
+
 AppImages don't include **libGL.so.1**, because it depends on the graphics driver you're using. For example, of you're using mesa3d drivers, you'll need to install this package:
 
 ~~~~
 sudo apt-get install libgl1-mesa-glx-lts-quantal:i386
 ~~~~
 
-Provided ubuntu doesn't provide a 32bit fuse library for 64bit systems, we'll have to install our own. We'll download a 32bit libfuse package and extracting the library to the /lib32 directory.
+### libfuse
+
+Some Ubuntu versions don't provide a 32bit fuse library for 64bit systems, so we'll have to install our own. We'll download a 32bit libfuse package and extracting the library to the /lib32 directory.
 
 ~~~~
 pushd /tmp/
@@ -29,13 +33,15 @@ sudo ldconfig
 popd
 ~~~~
 
-**(Optional)** Some packages don't include libpulse, because it's a runtime dependency, so they will run but they will have no sound. This is how to install 32bit libpulse support.
+### Other dependencies
+
+Some packages don't include libpulse, because it's a runtime dependency, so they will run but they will have no sound. This is how to install 32bit libpulse support.
 
 ~~~~
 sudo apt-get install libpulse0:i386 libvorbisfile3:i386
 ~~~~
 
-**(Optional)** Some packages include **all** needed libraries to run a game (usually they are marked as *-archlinux*), but some will only include those commonly found in most distros. Here for example we'll install the libraries needed to run "McDROID DEMO".
+Some packages include **all** needed libraries to run a game (usually they are marked as *-archlinux*), but some will only include those commonly found in most distros. Here for example we'll install the libraries needed to run "McDROID DEMO".
 
 ~~~~
 sudo apt-get install libglu1-mesa:i386 libxcursor1:i386
