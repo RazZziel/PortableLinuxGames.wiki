@@ -24,10 +24,26 @@ To workaround this issue, we'll detect if the user is in an interactive shell or
             fi
     }
 
-Now use that function like
+Now use that function like:
 
     run_shell bash -c "<whatever you want to run>"
 
-For example, in my AppRun template, I use
+For example, in my AppRun template, I use:
 
     run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
+
+h3. Considerations
+
+On my AppRun template, I usually copy all game output to a file for debugging purposes if the game fails to run, like this:
+
+    {
+            run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
+            ret=$?
+    } 2>&1 | tee "$LOGFILE"
+
+However, this will break interactive shell detection, because every single command run inside `tee` is considered to be run in a non-interactive shell. Hence, I need to disable output redirection:
+
+    {
+            run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
+            ret=$?
+    } #2>&1 | tee "$LOGFILE"
