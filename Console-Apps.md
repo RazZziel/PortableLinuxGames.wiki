@@ -1,3 +1,5 @@
+# Console apps
+
 Text-only apps will work inside AppImages justs fine.
 
 The only possible problem is that users will expect to be able to run the app when clicking on the .run file, but if the app is purely text-only, nothing will happen.
@@ -32,7 +34,7 @@ For example, in my `AppRun` template, I use:
 
     run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
 
-h3. Considerations
+## Considerations
 
 On my `AppRun` template, I usually copy all game output to a file for debugging purposes if the game fails to run, like this:
 
