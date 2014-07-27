@@ -46,4 +46,4 @@ However, this will break interactive shell detection, because every single comma
     {
             run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
             ret=$?
-    } #2>&1 | tee "$LOGFILE"
+    }
