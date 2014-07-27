@@ -28,13 +28,13 @@ Now use that function like:
 
     run_shell bash -c "<whatever you want to run>"
 
-For example, in my AppRun template, I use:
+For example, in my `AppRun` template, I use:
 
     run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
 
 h3. Considerations
 
-On my AppRun template, I usually copy all game output to a file for debugging purposes if the game fails to run, like this:
+On my `AppRun` template, I usually copy all game output to a file for debugging purposes if the game fails to run, like this:
 
     {
             run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
