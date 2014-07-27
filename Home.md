@@ -8,6 +8,7 @@
 
 ## Tweaking AppRun scripts
 * [[Apps that require writing inside the AppImage]]
+* [[Console Apps]]
 
 ## Misc
 [[Setup a 64bit system to run 32bit AppImages]]
