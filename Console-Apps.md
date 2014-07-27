@@ -24,4 +24,10 @@ To workaround this issue, we'll detect if the user is in an interactive shell or
             fi
     }
 
+Now use that function like
+
+    run_shell bash -c "<whatever you want to run>"
+
+For example, in my AppRun template, I use
+
     run_shell bash -c ""$BINARY" $BINARY_ARGS $@"
