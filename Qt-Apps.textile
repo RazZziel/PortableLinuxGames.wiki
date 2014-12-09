@@ -1,0 +1,3 @@
+Qt loads some libraries at runtime that @copyMissingLibraries@ won't find, @findMissingLibraries@ will indeed find them, but they can't be just copied to some path inside your LD_LIBRARY_PATH. These libraries need to be in a specific directory next to the executable. For example:
+
+<pre>to be continued</pre>
