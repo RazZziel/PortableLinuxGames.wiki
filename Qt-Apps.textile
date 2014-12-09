@@ -1,3 +1,32 @@
 Qt loads some libraries at runtime that @copyMissingLibraries@ won't find, @findMissingLibraries@ will indeed find them, but they can't be just copied to some path inside your LD_LIBRARY_PATH. These libraries need to be in a specific directory next to the executable. For example:
 
-<pre>to be continued</pre>
+Most applications will need some @imageformats@ plugins:
+
+<pre>
+$ mkdir -p usr/lib/plugins/imageformats/
+$ cp /usr/lib/qt/plugins/imageformats/{libqgif.so,libqico.so,libqjpeg.so,libqsvg.so,libqtiff.so} usr/lib/plugins/imageformats/
+</pre>
+
+Additionally, Qt5 applications will need @platforms@ plugins:
+
+<pre>
+$ ./AppRun
+This application failed to start because it could not find or load the Qt platform plugin "xcb".
+</pre>
+
+<pre>
+$ mkdir -p usr/lib/plugins/platforms/
+$ cp /usr/lib/qt/plugins/platforms/libqxcb.so usr/lib/plugins/platforms/
+</pre>
+
+We copy inside the AppDir all the dependencies for these new libraries
+
+<pre>
+$ copyMissingLibraries usr/lib/plugins/*/*
+</pre>
+
+And ensure *inside the AppRun script* that these plugins are found by the application
+
+<pre>
+export QT_PLUGIN_PATH="$APPDIR/usr/lib/plugins/"
+</pre>
