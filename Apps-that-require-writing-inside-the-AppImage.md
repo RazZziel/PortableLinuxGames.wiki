@@ -12,7 +12,7 @@ This method is elegant, but it may be tricky to make work on some systems, becau
 
 This is the snipplet we have to use in the AppRun script, in order to setup the mountpoints.
 
-    RO_DATADIR="_MY_APPLICATION_"
+    RO_DATADIR="$APPDIR/_MY_APPLICATION_"
     RW_DATADIR="$HOME/.local/share/AppImage/${RO_DATADIR}_unionfs"
     unionfs_overlay_setup "$RO_DATADIR" "$RW_DATADIR" || exit 1
     cd "$RW_DATADIR"
@@ -25,7 +25,7 @@ This method is pretty dirty, but it's pretty much granted to work on all systems
 
 This is the snipplet we have to use in the AppRun script, in order to setup the symlinks.
 
-    RO_DATADIR="_MY_APPLICATION_"
+    RO_DATADIR="$APPDIR/_MY_APPLICATION_"
     RW_DATADIR="$HOME/.local/share/AppImage/${RO_DATADIR}_link"
     link_overlay_setup "$RO_DATADIR" "$RW_DATADIR" || exit 1
     cd "$RW_DATADIR"
