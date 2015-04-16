@@ -7,7 +7,7 @@ These are the steps to install the 32bit libraries needed to make AppImages run 
 This script automates installing the missing libraries. It has been tested on Ubuntu 12.04 and 14.04.
 
 ~~~~
-bash <(curl -s https://raw.githubusercontent.com/RazZziel/PortableLinuxGames/master/setup64bitSystemForAppImages)
+bash <(curl -s http://git.io/setup64bitSystemForAppImages)
 ~~~~
 
 ## Manual way
