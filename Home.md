@@ -13,4 +13,4 @@
 
 ## Misc
 [[Setup a 64bit system to run 32bit AppImages]]
-[[Creting an insta-LANparty with AppImages and Ansible]]
+[[Creating an insta-LANparty with AppImages and Ansible]]
