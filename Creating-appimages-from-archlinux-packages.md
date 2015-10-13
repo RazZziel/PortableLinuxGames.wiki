@@ -4,6 +4,7 @@ Long story short:
 
 
     $ pacman2appDir flightgear -subversion
+    $ cd flightgear.AppDir
     $ buildAppImage
 
 
