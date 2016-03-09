@@ -22,6 +22,23 @@ Or using other fancy mount tools (root permission *not* needed)
     AppRun  AppRun.desktop  AppRun.png  usr  util.sh
     $ fusermount -u mountpoint
 
+Or you can use bsdtar
+
+    $ bsdtar -tf Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run
+    .
+    ./usr
+    ./usr/greenheartgames
+    ./usr/lib
+    ./usr/lib/nss
+    ./AppRun
+    ./AppRun.png
+    ./.DirIcon
+    ./AppRun.desktop
+    (...)
+    ./usr/lib/nss/libsoftokn3.so
+    ./usr/lib/nss/libfreebl3.so
+    ./usr/lib/nss/libnssckbi.so
+
 Or you can use 7z (it may fail with some packages)
 
     $ 7z l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run 
@@ -46,7 +63,7 @@ Or you can use 7z (it may fail with some packages)
     2014-03-01 21:01:18 .....         4617         4617  .DirIcon
     2014-03-01 21:01:18 .....          777          777  AppRun
     2014-03-01 21:01:18 .....          417          417  AppRun.desktop
-    ...
+    (...)
     2014-03-01 21:01:18 .....          899          899  usr/lib/nss/libsoftokn3.chk
     2014-03-01 21:01:18 .....       117157       117157  usr/lib/nss/libsoftokn3.so
     2014-03-01 21:01:18 .....         1348         1348  util.sh
@@ -65,7 +82,7 @@ This is the recommended way if you want to modify the AppImage and re-package it
     ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/AppRun’
     ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun.desktop’ -> ‘Xonotic 0.7.0-r1-archlinux-    x86.AppDir/AppRun.desktop’
     ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/AppRun.png’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/AppRun.png’
-    ...
+    (...)
     ‘/tmp/tmp.nB5lXBHZYN_unpackAppImage/util.sh’ -> ‘Xonotic 0.7.0-r1-archlinux-x86.AppDir/util.sh’
     fusermount: entry for /tmp/tmp.nB5lXBHZYN_unpackAppImage not found in /etc/mtab
     $ ls Xonotic\ 0.7.0-r1-archlinux-x86.AppDir/
