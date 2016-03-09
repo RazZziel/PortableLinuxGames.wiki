@@ -6,7 +6,7 @@ The best way to start making AppImages is by understanding them, and just like l
 
 An AppImage is just an .iso file with an executable header. Just like any other .iso file, you can explore its contents with a couple of tools:
 
-You can just mount it somewhere with good ol' mount (root permission needed)
+You can just mount it somewhere with good ol' **mount** (root permission needed)
 
     $ sudo mount -o loop Xonotic\ 0.7.0-r1-archlinux-x86.run /mnt/mount
     [sudo] password for raziel: 
@@ -15,14 +15,14 @@ You can just mount it somewhere with good ol' mount (root permission needed)
     AppRun  AppRun.desktop  AppRun.png  usr  util.sh
     $ sudo umount /mnt/mount
 
-Or using other fancy mount tools (root permission *not* needed)
+Or using other fancy mount tools like **fuseiso** (root permission *not* needed)
 
     $ fuseiso -p Xonotic\ 0.7.0-r1-archlinux-x86.run mountpoint
     $ ls mountpoint/
     AppRun  AppRun.desktop  AppRun.png  usr  util.sh
     $ fusermount -u mountpoint
 
-Or you can use bsdtar
+Or you can use **bsdtar**
 
     $ bsdtar -tf Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run
     .
@@ -39,7 +39,7 @@ Or you can use bsdtar
     ./usr/lib/nss/libfreebl3.so
     ./usr/lib/nss/libnssckbi.so
 
-Or you can use 7z (it may fail with some packages)
+Or you can use **7z** (it may fail with some packages)
 
     $ 7z l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run 
 
@@ -70,7 +70,7 @@ Or you can use 7z (it may fail with some packages)
     ------------------- ----- ------------ ------------  ------------------------
                                   69572668     69572668  23 files, 4 folders
 
-Or you can use these fancy UI tools
+Or you can use these new fancy UI tools
 
     $ 7zFM l Game\ Dev\ Tycoon\ \(demo\)\ 1.3.9-r2-x86.run
 
