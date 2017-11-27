@@ -32,7 +32,7 @@ Then, we need copy a Wine installation. Wine installations are defined by their 
 
 It's recommended to use both strace and lsof methods for each application. Each run of _wineTrim_ will just append more files to our minimal wine installation, so we can run _wineTrim_ many times, testing different execution paths, and our wine installation will aggregate the files used on all the runs.
 
-In this example, we'll run _OnLive/OnLive.exe_ using a wine installation from Slakware, uncompressed on _~/path/to/wine-1.5.26-i486-1sg/usr/_
+In this example, we'll run _OnLive/OnLive.exe_ using a wine installation from Slackware, uncompressed on _~/path/to/wine-1.5.26-i486-1sg/usr/_
 
     $ wineTrim OnLive/OnLive.exe ~/path/to/wine-1.5.26-i486-1sg/usr/ -mode=strace
     $ wineTrim OnLive/OnLive.exe ~/path/to/wine-1.5.26-i486-1sg/usr/ -mode=lsof
