@@ -4,7 +4,7 @@
 ## Creating AppImages
 * [[Creating AppImages from Archlinux packages]]
 * [[Creating AppImages from other packages]]
-* [[Creating AppImages from windows applications]]
+* [[Creating AppImages from Windows applications]]
 
 ## Tweaking AppRun scripts
 * [[Apps that require writing inside the AppImage]]
