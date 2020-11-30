@@ -25,9 +25,9 @@ This will create some basic stuff, like:
 
 Then, we need copy a Wine installation. You can download Wine from any of the sources listed [here](https://wiki.winehq.org/Download). Personally, I like to use Slackware's packages, available [here](https://sourceforge.net/projects/wine/files/Slackware%20Packages/).
 
-Wine installations are defined by their usr/ directory. For this example I've downloaded the package `wine-1.5.26-i486-1sg.txz` from [here](https://sourceforge.net/projects/wine/files/Slackware%20Packages/1.5.26/i486/), and unpacked it to `~/path/to/wine-1.5.26-i486-1sg/`, so its `usr/` directory is in `~/path/to/wine-1.5.26-i486-1sg/usr`.
+Wine installations are defined by their `usr/` directory. For this example I've downloaded the package `wine-1.5.26-i486-1sg.txz` from [here](https://sourceforge.net/projects/wine/files/Slackware%20Packages/1.5.26/i486/), and unpacked it to `~/path/to/wine-1.5.26-i486-1sg/`, so its `usr/` directory is in `~/path/to/wine-1.5.26-i486-1sg/usr`.
 
-We can copy that directory right into our AppDir, and the application will probably work flawlessly, but for most applications we'll find interesting to trim down the Wine installation so that it doesn contain unused libraries, fonts, support files, etc.
+We can copy that directory right into our AppDir, and the application will probably work flawlessly. However, most of that will be extra weight in our package, so for most applications we'll find interesting to trim down the Wine installation so that it doesn't contain unused libraries, fonts, support files, etc.
 
     wineTrim <Application.exe> <path to wine installation's usr/>
     Options:
