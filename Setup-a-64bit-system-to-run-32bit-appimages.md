@@ -2,12 +2,12 @@ AppImages are usually built for 32bit systems, and not compatible with 64bit sys
 
 These are the steps to install the 32bit libraries needed to make AppImages run on a 64 bit system.
 
-## Scripted way
+## Automated way
 
 This script automates installing the missing libraries. It has been tested on Ubuntu 12.04 and 14.04.
 
 ~~~~
-bash <(curl -s https://raw.githubusercontent.com/RazZziel/PortableLinuxGames/master/setup64bitSystemForAppImages)
+bash <(curl -s https://raw.githubusercontent.com/RazZziel/PortableLinuxGames/master/setup64bitSystemFor32bitAppImages)
 ~~~~
 
 ## Manual way
