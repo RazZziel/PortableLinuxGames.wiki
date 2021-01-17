@@ -23,15 +23,15 @@ runInChroot /mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso "Maldita Castilla 1.0-r
 2. Use QEMU to run the LiveCD inside a Virtual Machine:
 * Usage:
 ```
-qemu-system-i386 -m 1024M -enable-kvm \
-                 -drive file=<OS image> \
-                 -virtfs local,path=<path containing AppImages or AppDirs>,mount_tag=host0,security_model=passthrough,id=h
+qemu-system-x86_64 -m 1024M -enable-kvm \
+                   -drive file=<OS image> \
+                   -virtfs local,path=<path containing AppImages or AppDirs>,mount_tag=host0,security_model=passthrough,id=h
 ```
 * Example:
 ```
-qemu-system-i386 -m 1024M -enable-kvm \
-                 -drive file=/mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso \
-                 -virtfs local,path=/mnt/win/dl/Gaems/pg4l/,mount_tag=host0,security_model=passthrough,id=h
+qemu-system-x86_64 -m 1024M -enable-kvm \
+                   -drive file=/mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso \
+                   -virtfs local,path=/mnt/win/dl/Gaems/pg4l/,mount_tag=host0,security_model=passthrough,id=h
 ```
 3. When the VM boots up, run this to mount the host directory inside the guest:
 ```
@@ -39,7 +39,6 @@ sudo su
 mount -t p9 -o trans=virtio host0 /mnt/
 cd /mnt/
 ```
-
 
 ## Multiboot
 
