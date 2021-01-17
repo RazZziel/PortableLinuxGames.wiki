@@ -20,7 +20,7 @@ runInChroot /mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso "Maldita Castilla 1.0-r
 ## Virtual machines
 
 1. Download a LiveCD ISO of the OS you want to test your AppImages in
-2. Use QEMU to run the LiveCD inside a Virtual Machine:
+2. Using QEMU you can run the LiveCD inside a Virtual Machine and mount a directory from the host into the guest:
 * Usage:
 ```
 qemu-system-x86_64 -m 1024M -enable-kvm \
