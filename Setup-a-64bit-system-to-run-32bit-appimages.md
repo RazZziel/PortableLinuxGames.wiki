@@ -16,18 +16,23 @@ They have been tested on a 64bit Ubuntu 12.04.
 
 First we must install basic 32bit support. The names of the packages may differ in your distro.
 
-~~~~
+~~~
 sudo apt-get update
 sudo apt-get install libc6-i386 libglib2.0-0:i386 libfuse2:i386
-~~~~
+~~~
 
 ### libGL
 
 AppImages don't include **libGL.so.1**, because it depends on the graphics driver you're using. For example, of you're using mesa3d drivers, you'll need to install this package:
 
-~~~~
+* Ubuntu 14.04
+~~~
 sudo apt-get install libgl1-mesa-glx-lts-quantal:i386
-~~~~
+~~~
+* Other Ubuntu versions
+~~~
+sudo apt-get install libgl1-mesa-glx:i386
+~~~
 
 ### libfuse
 
