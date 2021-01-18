@@ -23,13 +23,13 @@ runInChroot /mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso "Maldita Castilla 1.0-r
 2. Using QEMU you can run the LiveCD inside a Virtual Machine and mount a directory from the host into the guest:
 * Usage:
 ```
-qemu-system-x86_64 -m 1024M -enable-kvm \
+qemu-system-x86_64 -m 2G -enable-kvm \
                    -drive file=<OS image> \
                    -virtfs local,path=<path containing AppImages or AppDirs>,mount_tag=host0,security_model=passthrough,id=h
 ```
 * Example:
 ```
-qemu-system-x86_64 -m 1024M -enable-kvm \
+qemu-system-x86_64 -m 2G -enable-kvm \
                    -drive file=/mnt/win/dl/os/ubuntu-14.04-desktop-i386.iso \
                    -virtfs local,path=/mnt/win/dl/Gaems/pg4l/,mount_tag=host0,security_model=passthrough,id=h
 ```
