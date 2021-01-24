@@ -35,7 +35,7 @@ qemu-system-x86_64 -m 2G -enable-kvm \
 ```
 3. When the VM boots up, run this to mount the host directory inside the guest:
 ```
-sudo mount -t 9p -o allow_other host0 /mnt/
+sudo mount -t 9p host0 /mnt/ -o allow_other -o exec
 cd /mnt/
 ```
 
