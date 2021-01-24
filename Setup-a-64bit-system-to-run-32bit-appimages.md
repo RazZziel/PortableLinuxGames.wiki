@@ -1,10 +1,10 @@
-AppImages are usually built for 32bit systems, and not compatible with 64bit systems.
+Some old AppImages are built for 32bit systems, so they may not be compatible with 64bit systems by default.
 
-These are the steps to install the 32bit libraries needed to make AppImages run on a 64 bit system.
+That can be easily fixed enabling "multilib" support and installing some 32bit libraries.
 
 ## Automated way
 
-This script automates installing the missing libraries. It has been tested on Ubuntu 12.04 and 14.04.
+This script automates installing the missing libraries. It has been tested on Ubuntu 12.04, 14.04, 16.04 and 20.04.
 
 ~~~~
 bash <(curl -s https://raw.githubusercontent.com/RazZziel/PortableLinuxGames/master/setup64bitSystemFor32bitAppImages)
@@ -12,13 +12,14 @@ bash <(curl -s https://raw.githubusercontent.com/RazZziel/PortableLinuxGames/mas
 
 ## Manual way
 
-They have been tested on a 64bit Ubuntu 12.04.
+This have been tested on 64bit Ubuntu 12.04, 16.04 and 20.04.
 
 First we must install basic 32bit support. The names of the packages may differ in your distro.
 
 ~~~
+sudo dpkg --add-architecture i386
 sudo apt-get update
-sudo apt-get install libc6-i386 libglib2.0-0:i386 libfuse2:i386
+sudo apt-get install libc6-i386 libglib2.0-0:i386
 ~~~
 
 ### libGL
@@ -34,17 +35,23 @@ sudo apt-get install libgl1-mesa-glx-lts-quantal:i386
 sudo apt-get install libgl1-mesa-glx:i386
 ~~~
 
-### libfuse
+### libfuse2
 
-Some Ubuntu versions don't provide a 32bit fuse library for 64bit systems, so we'll have to install our own. We'll download a 32bit libfuse package and extracting the library to the /lib32 directory.
+Most versions of Ubuntu provide a 32bit libfuse2 package, that can be easily installed with this command:
+
+~~~
+sudo apt-get install libfuse2:i386
+~~~
+
+Hoever, some Ubuntu versions don't provide a 32bit fuse library for 64bit systems, so we'll have to install our own. We'll download a 32bit libfuse package and extracting the library to the /lib32 directory.
 
 ~~~~
 pushd /tmp/
-wget http://archive.ubuntu.com/ubuntu/pool/main/f/fuse/libfuse2_2.8.1-1.1ubuntu2_i386.deb
-ar x libfuse2_2.8.1-1.1ubuntu2_i386.deb data.tar.gz
-tar -xhf data.tar.gz ./lib/libfuse.so.2.8.1
-sudo install -o root lib/libfuse.so.2.8.1 /lib32/libfuse.so.2
-rm lib/libfuse.so.2.8.1 data.tar.gz libfuse2_2.8.1-1.1ubuntu2_i386.deb
+wget http://archive.ubuntu.com/ubuntu/pool/main/f/fuse/libfuse2_2.9.7-1ubuntu1_i386.deb
+dpkg -x libfuse2_2.9.7-1ubuntu1_i386.deb .
+mkdir -p /lib32/
+sudo install -o root lib/i386-linux-gnu/libfuse.so.2.9.7 /lib32/libfuse.so.2
+rm lib/libfuse.so.2.9.7 data.tar.gz libfuse2_2.9.7-1ubuntu1_i386.deb
 rmdir lib
 sudo ldconfig
 popd
